@@ -1306,8 +1306,10 @@
             .menu-btn {
                 display: block;
                 cursor: pointer;
-                z-index: 1001;
-                position: relative;
+                z-index: 2005;
+                position: fixed;
+                top: 22px;
+                right: 24px;
             }
 
             body.light-mode .bar {
@@ -1348,8 +1350,8 @@
                 right: -100%;
                 width: 100%;
                 height: 100vh;
-                background: rgba(15, 23, 42, 0.98);
-                backdrop-filter: blur(20px);
+                background: rgba(15, 23, 42, 0.40);
+                backdrop-filter: blur(40px) saturate(180%);
                 flex-direction: column;
                 justify-content: center;
                 align-items: center;
@@ -1452,12 +1454,6 @@
     <nav class="navbar">
         <a href="#" class="nav-logo">DK<span>R.</span></a>
 
-        <div class="menu-btn">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-
         <div class="nav-links">
             <a href="#projects" class="nav-link">Work</a>
             <a href="#skills" class="nav-link">Skills</a>
@@ -1468,6 +1464,12 @@
     </nav>
 
     <!-- Mobile Menu Overlay -->
+    <div class="menu-btn">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
     <div class="mobile-menu">
         <a href="#projects" class="mobile-link">Work</a>
         <a href="#skills" class="mobile-link">Skills</a>
