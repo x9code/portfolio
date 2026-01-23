@@ -1290,7 +1290,8 @@
             border-color: rgba(0, 0, 0, 0.1);
         }
 
-        .menu-btn {
+        .menu-btn,
+        .mobile-menu {
             display: none;
         }
 
@@ -1334,7 +1335,14 @@
                 transform: rotate(45deg) translate(-5px, -6px);
             }
 
+            /* Hide Desktop Nav */
             .nav-links {
+                display: none;
+            }
+
+            /* Mobile Menu Overlay */
+            .mobile-menu {
+                display: flex;
                 position: fixed;
                 top: 0;
                 right: -100%;
@@ -1344,17 +1352,36 @@
                 backdrop-filter: blur(20px);
                 flex-direction: column;
                 justify-content: center;
-                gap: 2.5rem;
+                align-items: center;
+                gap: 1.5rem;
                 transition: 0.4s ease-in-out;
-                z-index: 1000;
+                z-index: 2000;
             }
 
-            .nav-links.active {
+            .mobile-menu.active {
                 right: 0;
             }
 
-            .nav-link {
-                font-size: 1.5rem;
+            .mobile-link {
+                font-size: 1.2rem;
+                color: #fff;
+                text-decoration: none;
+                font-weight: 500;
+                transition: color 0.3s;
+            }
+
+            .mobile-link:hover {
+                color: var(--accent);
+            }
+
+            .mobile-btn {
+                padding: 0.6rem 1.5rem;
+                background: rgba(99, 102, 241, 0.2);
+                border: 1px solid var(--primary);
+                border-radius: 8px;
+                color: #fff;
+                text-decoration: none;
+                font-size: 1rem;
             }
 
             /* Theme Toggle adjustment for mobile */
@@ -1439,6 +1466,15 @@
             <a href="./resume.pdf" target="_blank" class="nav-btn">Resume</a>
         </div>
     </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu">
+        <a href="#projects" class="mobile-link">Work</a>
+        <a href="#skills" class="mobile-link">Skills</a>
+        <a href="#education" class="mobile-link">Education</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="./resume.pdf" target="_blank" class="mobile-btn">Resume</a>
+    </div>
 
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <span class="theme-icon">☀️</span>
@@ -1871,21 +1907,21 @@
 
         // Mobile Menu Logic
         const menuBtn = document.querySelector('.menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        const navLinksItems = document.querySelectorAll('.nav-link');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-btn');
 
         if (menuBtn) {
             menuBtn.addEventListener('click', () => {
                 menuBtn.classList.toggle('active');
-                navLinks.classList.toggle('active');
-                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : 'auto';
             });
         }
 
-        navLinksItems.forEach(link => {
+        mobileLinks.forEach(link => {
             link.addEventListener('click', () => {
-                if (menuBtn) menuBtn.classList.remove('active');
-                if (navLinks) navLinks.classList.remove('active');
+                menuBtn.classList.remove('active');
+                mobileMenu.classList.remove('active');
                 document.body.style.overflow = 'auto';
             });
         });
