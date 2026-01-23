@@ -1289,12 +1289,139 @@
             color: #1e293b;
             border-color: rgba(0, 0, 0, 0.1);
         }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+
+            /* Navbar & Menu */
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .menu-btn {
+                display: block;
+                cursor: pointer;
+                z-index: 1001;
+            }
+
+            .bar {
+                width: 25px;
+                height: 3px;
+                background: #fff;
+                margin: 5px 0;
+                transition: 0.3s;
+                border-radius: 2px;
+            }
+
+            .menu-btn.active .bar:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .menu-btn.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-btn.active .bar:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2.5rem;
+                transition: 0.4s ease-in-out;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-link {
+                font-size: 1.5rem;
+            }
+
+            /* Theme Toggle adjustment for mobile */
+            .theme-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+
+            /* Layout Adjustments */
+            .hero-content {
+                padding: 120px 20px 60px;
+            }
+
+            .glitch {
+                font-size: 2rem;
+                letter-spacing: 1px;
+                white-space: normal;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .skills-grid,
+            .projects-grid,
+            .edu-grid,
+            .contact-links,
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-layout {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .terminal {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+        }
     </style>
 </head>
 
 <body>
     <nav class="navbar">
         <a href="#" class="nav-logo">DK<span>R.</span></a>
+
+        <div class="menu-btn">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
         <div class="nav-links">
             <a href="#projects" class="nav-link">Work</a>
             <a href="#skills" class="nav-link">Skills</a>
@@ -1731,6 +1858,27 @@
             const isLight = document.body.classList.contains('light-mode');
             themeIcon.textContent = isLight ? '🌑' : '☀️';
             localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+
+        // Mobile Menu Logic
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-link');
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                menuBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : 'auto';
+            });
+        }
+
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', () => {
+                if (menuBtn) menuBtn.classList.remove('active');
+                if (navLinks) navLinks.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
         });
     </script>
 </body>
