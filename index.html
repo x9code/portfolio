@@ -1160,56 +1160,77 @@
             align-items: center;
         }
 
-        .theme-cycler {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
+        .theme-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Create the glassmorphism pill container effect */
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            padding: 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+
+
+        .theme-cycler {
+            width: 50px;
+            height: 50px;
+            /* Remove individual styles that are now on wrapper */
+            background: transparent;
+            backdrop-filter: none;
+            border: none;
+            box-shadow: none;
             color: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            transition: all 0.3s ease;
             font-size: 1.2rem;
-            position: relative;
-            /* Relative to wrapper */
+            transition: background 0.3s ease;
             z-index: 2;
         }
 
         .theme-cycler:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
             background: rgba(255, 255, 255, 0.2);
+            transform: none;
+            box-shadow: none;
         }
 
         .theme-arrow {
-            width: 30px;
-            height: 20px;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-bottom: none;
-            border-radius: 10px 10px 0 0;
+            width: 50px;
+            /* Full width */
+            height: 30px;
+            /* Slightly taller for clickability */
+            background: rgba(255, 255, 255, 0.05);
+            /* Remove individual borders/styles */
+            backdrop-filter: none;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            /* Separator */
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             color: #fff;
             font-size: 0.8rem;
-            transition: all 0.3s ease;
-            margin-bottom: -5px;
-            /* Pull closer to button */
+            transition: background 0.3s ease;
+            margin-bottom: 0;
             z-index: 1;
         }
 
         .theme-arrow:hover {
-            background: rgba(255, 255, 255, 0.3);
-            padding-bottom: 5px;
-            /* Peek effect */
+            background: rgba(255, 255, 255, 0.2);
+            padding-bottom: 0;
         }
 
         .theme-dropdown {
@@ -1670,8 +1691,10 @@
         <div class="theme-dropdown" id="themeDropdown">
             <!-- Options injected via JS -->
         </div>
-        <button class="theme-arrow" id="themeArrow" aria-label="Open Theme Menu">▲</button>
-        <button class="theme-cycler" id="themeCycler" aria-label="Cycle Themes">🎨</button>
+        <div class="theme-pill">
+            <button class="theme-arrow" id="themeArrow" aria-label="Open Theme Menu">▲</button>
+            <button class="theme-cycler" id="themeCycler" aria-label="Cycle Themes">🎨</button>
+        </div>
     </div>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <span class="theme-icon">☀️</span>
