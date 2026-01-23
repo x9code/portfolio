@@ -1146,7 +1146,35 @@
 
         .theme-toggle:hover {
             background: rgba(255, 255, 255, 0.2);
-            transform: rotate(20deg) scale(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .theme-cycler {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            cursor: pointer;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .theme-cycler:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+            background: rgba(255, 255, 255, 0.2);
         }
 
         .theme-icon {
@@ -1523,6 +1551,9 @@
         <a href="./resume.pdf" target="_blank" class="mobile-btn">Resume</a>
     </div>
 
+    <button class="theme-cycler" id="themeCycler" aria-label="Cycle Themes">
+        🎨
+    </button>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
         <span class="theme-icon">☀️</span>
     </button>
