@@ -1154,6 +1154,51 @@
             transition: transform 0.3s ease;
         }
 
+        /* Daily Rotating Themes (Dark Mode Variants) */
+        /* Monday: Nature (Emerald/Gold) */
+        body.theme-1 {
+            --primary: #10b981;
+            --secondary: #f59e0b;
+            --accent: #34d399;
+        }
+
+        /* Tuesday: Volcano (Red/Orange) */
+        body.theme-2 {
+            --primary: #ef4444;
+            --secondary: #f97316;
+            --accent: #f87171;
+        }
+
+        /* Wednesday: Ocean (Cyan/Blue) */
+        body.theme-3 {
+            --primary: #06b6d4;
+            --secondary: #3b82f6;
+            --accent: #22d3ee;
+        }
+
+        /* Thursday: Synthwave (Pink/Purple) */
+        body.theme-4 {
+            --primary: #d946ef;
+            --secondary: #8b5cf6;
+            --accent: #f472b6;
+        }
+
+        /* Friday: Sunset (Amber/Red) */
+        body.theme-5 {
+            --primary: #f59e0b;
+            --secondary: #ef4444;
+            --accent: #fbbf24;
+        }
+
+        /* Saturday: Cyber (Green/Teal) */
+        body.theme-6 {
+            --primary: #22c55e;
+            --secondary: #14b8a6;
+            --accent: #4ade80;
+        }
+
+        /* Sunday uses Default (:root) variables */
+
         /* Light Mode Styles */
         body.light-mode {
             background: #f8fafc;
@@ -1889,6 +1934,41 @@
             el.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
             fadeObs.observe(el);
         });
+
+
+        // Daily Theme Logic
+        let currentThemeIndex = new Date().getDay(); // 0-6
+
+        function applyTheme(index) {
+            // Remove all existing theme classes
+            for (let i = 1; i <= 6; i++) {
+                document.body.classList.remove(`theme-${i}`);
+            }
+            // Add new theme class if not 0 (Sunday/Default)
+            if (index > 0) {
+                document.body.classList.add(`theme-${index}`);
+            }
+        }
+
+        // Apply initial daily theme
+        applyTheme(currentThemeIndex);
+
+        // Theme Cycler Logic
+        const themeCycler = document.getElementById('themeCycler');
+        if (themeCycler) {
+            themeCycler.addEventListener('click', () => {
+                // If light mode is active, turn it off so we can see the theme change
+                if (document.body.classList.contains('light-mode')) {
+                    document.body.classList.remove('light-mode');
+                    themeIcon.textContent = '☀️';
+                    localStorage.setItem('theme', 'dark');
+                }
+
+                // Increment index and wrap around
+                currentThemeIndex = (currentThemeIndex + 1) % 7;
+                applyTheme(currentThemeIndex);
+            });
+        }
 
         // Theme Toggle Logic
         const themeToggle = document.getElementById('themeToggle');
