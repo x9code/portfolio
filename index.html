@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Deepak Kumar Rana - QA Automation Engineer specializing in Selenium, Java, and scalable testing frameworks.">
-    
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23020617%22/><text x=%2250%22 y=%2255%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2240%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22><tspan fill=%22%23ffffff%22>DK</tspan><tspan fill=%22%236366f1%22>R.</tspan></text></svg>">
-    
+    <meta name="description"
+        content="Deepak Kumar Rana - QA Automation Engineer specializing in Selenium, Java, and scalable testing frameworks.">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23020617%22/><text x=%2250%22 y=%2255%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2240%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22><tspan fill=%22%23ffffff%22>DK</tspan><tspan fill=%22%236366f1%22>R.</tspan></text></svg>">
+
     <title>Deepak Kumar Rana - QA Engineer</title>
     <style>
         * {
@@ -83,9 +86,19 @@
         }
 
         @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(50px, -80px) rotate(120deg); }
-            66% { transform: translate(-40px, 60px) rotate(240deg); }
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(50px, -80px) rotate(120deg);
+            }
+
+            66% {
+                transform: translate(-40px, 60px) rotate(240deg);
+            }
         }
 
         /* Animated Grid */
@@ -96,7 +109,7 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            background-image: 
+            background-image:
                 linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
             background-size: 60px 60px;
@@ -105,8 +118,13 @@
         }
 
         @keyframes gridMove {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(60px, 60px); }
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(60px, 60px);
+            }
         }
 
         /* Floating particles */
@@ -123,10 +141,23 @@
         }
 
         @keyframes particleFloat {
-            0% { opacity: 0; transform: translateY(0) translateX(0); }
-            10% { opacity: 0.6; }
-            90% { opacity: 0.6; }
-            100% { opacity: 0; transform: translateY(-100vh) translateX(50px); }
+            0% {
+                opacity: 0;
+                transform: translateY(0) translateX(0);
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(50px);
+            }
         }
 
         /* Glassmorphism Navbar */
@@ -148,8 +179,15 @@
         }
 
         @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
 
         .nav-logo {
@@ -164,8 +202,8 @@
         .nav-logo:hover {
             transform: scale(1.05);
         }
-        
-        .nav-logo span { 
+
+        .nav-logo span {
             color: var(--primary);
             text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
         }
@@ -243,32 +281,61 @@
         }
 
         @keyframes fadeInUp {
-            from { 
-                opacity: 0; 
+            from {
+                opacity: 0;
                 transform: translateY(30px);
             }
-            to { 
-                opacity: 1; 
+
+            to {
+                opacity: 1;
                 transform: translateY(0);
             }
         }
 
         .glitch {
-            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-size: clamp(2rem, 6vw, 4.5rem);
             font-weight: 900;
             margin-bottom: 1rem;
-            background: linear-gradient(120deg, var(--primary) 0%, var(--accent) 50%, var(--secondary) 100%);
-            background-size: 200% auto;
+            background: linear-gradient(120deg,
+                    #6366f1 0%,
+                    #8b5cf6 25%,
+                    #a855f7 50%,
+                    #06b6d4 75%,
+                    #6366f1 100%);
+            background-size: 200% 200%;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
+            background-clip: text;
+            animation: elegantShine 5s ease-in-out infinite;
             line-height: 1.1;
-            letter-spacing: -0.02em;
-            filter: drop-shadow(0 0 30px rgba(99, 102, 241, 0.3));
+            letter-spacing: 0.02em;
+            position: relative;
+            white-space: nowrap;
         }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
+        .glitch::after {
+            content: 'DEEPAK KUMAR RANA';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            z-index: -1;
+        }
+
+        @keyframes elegantShine {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
         }
 
         .subtitle {
@@ -277,7 +344,7 @@
             margin-bottom: 1.5rem;
             font-weight: 300;
         }
-        
+
         .highlight-text {
             color: var(--accent);
             font-weight: 600;
@@ -285,8 +352,10 @@
             animation: blinkCursor 0.75s step-end infinite;
         }
 
-        @keyframes blinkCursor { 
-            50% { border-color: transparent; } 
+        @keyframes blinkCursor {
+            50% {
+                border-color: transparent;
+            }
         }
 
         .hero-description {
@@ -338,15 +407,26 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
             color: #fff;
-            border: none;
-            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            min-width: 150px;
+            text-align: center;
         }
 
         .btn-primary:hover {
             transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow:
+                0 16px 48px rgba(99, 102, 241, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3),
+                0 0 20px rgba(99, 102, 241, 0.2);
         }
 
         .btn-outline {
@@ -367,7 +447,7 @@
         .section {
             padding: 6rem 2rem;
         }
-        
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -419,7 +499,7 @@
             transform: translateY(-8px);
             background: rgba(30, 41, 59, 0.7);
             border-color: rgba(99, 102, 241, 0.3);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
         }
 
         /* Gradient accent line at top of cards */
@@ -521,29 +601,41 @@
             background: rgba(30, 41, 59, 0.5);
         }
 
-        .skill-orb:nth-child(1):hover { 
-            border-color: var(--info); 
+        .skill-orb:nth-child(1):hover {
+            border-color: var(--info);
             box-shadow: 0 15px 40px rgba(59, 130, 246, 0.25);
         }
-        .skill-orb:nth-child(1) h3 { color: var(--info); }
-        
-        .skill-orb:nth-child(2):hover { 
-            border-color: var(--secondary); 
+
+        .skill-orb:nth-child(1) h3 {
+            color: var(--info);
+        }
+
+        .skill-orb:nth-child(2):hover {
+            border-color: var(--secondary);
             box-shadow: 0 15px 40px rgba(168, 85, 247, 0.25);
         }
-        .skill-orb:nth-child(2) h3 { color: var(--secondary); }
 
-        .skill-orb:nth-child(3):hover { 
-            border-color: var(--success); 
+        .skill-orb:nth-child(2) h3 {
+            color: var(--secondary);
+        }
+
+        .skill-orb:nth-child(3):hover {
+            border-color: var(--success);
             box-shadow: 0 15px 40px rgba(16, 185, 129, 0.25);
         }
-        .skill-orb:nth-child(3) h3 { color: var(--success); }
 
-        .skill-orb:nth-child(4):hover { 
-            border-color: var(--warning); 
+        .skill-orb:nth-child(3) h3 {
+            color: var(--success);
+        }
+
+        .skill-orb:nth-child(4):hover {
+            border-color: var(--warning);
             box-shadow: 0 15px 40px rgba(245, 158, 11, 0.25);
         }
-        .skill-orb:nth-child(4) h3 { color: var(--warning); }
+
+        .skill-orb:nth-child(4) h3 {
+            color: var(--warning);
+        }
 
         .skill-orb h3 {
             font-size: 1.4rem;
@@ -615,7 +707,7 @@
             box-shadow: 0 25px 50px rgba(99, 102, 241, 0.25);
             border-top: 2px solid var(--primary);
         }
-        
+
         .project-card:nth-child(2):hover {
             box-shadow: 0 25px 50px rgba(6, 182, 212, 0.25);
             border-top: 2px solid var(--accent);
@@ -679,8 +771,8 @@
             transition: gap 0.3s;
         }
 
-        .project-link:hover { 
-            gap: 1rem; 
+        .project-link:hover {
+            gap: 1rem;
         }
 
         /* Glass Terminal */
@@ -710,30 +802,44 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .dot { 
-            width: 12px; 
-            height: 12px; 
+        .dot {
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             transition: transform 0.3s;
         }
-        
+
         .dot:hover {
             transform: scale(1.2);
         }
-        
-        .dot-red { background: #ef4444; }
-        .dot-yellow { background: #f59e0b; }
-        .dot-green { background: #22c55e; }
 
-        .cmd { color: var(--success); }
-        .path { color: var(--info); }
-        .output { 
-            color: #cbd5e1; 
-            margin-bottom: 1rem; 
-            display: block; 
-            line-height: 1.4; 
+        .dot-red {
+            background: #ef4444;
         }
-        
+
+        .dot-yellow {
+            background: #f59e0b;
+        }
+
+        .dot-green {
+            background: #22c55e;
+        }
+
+        .cmd {
+            color: var(--success);
+        }
+
+        .path {
+            color: var(--info);
+        }
+
+        .output {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            display: block;
+            line-height: 1.4;
+        }
+
         .cursor-blink-terminal {
             display: inline-block;
             width: 8px;
@@ -743,9 +849,16 @@
             vertical-align: middle;
         }
 
-        @keyframes blink { 
-            0%, 100% { opacity: 1; } 
-            50% { opacity: 0; } 
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
         }
 
         /* Glass Contact Buttons */
@@ -802,24 +915,398 @@
 
         /* Responsive */
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .glitch { font-size: 2.5rem; }
-            .projects-grid, .skills-constellation, .philosophy-grid { grid-template-columns: 1fr; }
-            .section { padding: 4rem 1.5rem; }
-            .project-number { font-size: 3rem; }
+            .nav-links {
+                display: none;
+            }
+
+            .glitch {
+                font-size: 2.5rem;
+            }
+
+            .projects-grid,
+            .skills-constellation,
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 4rem 1.5rem;
+            }
+
+            .project-number {
+                font-size: 3rem;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .edu-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 220px;
+        }
+
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            opacity: 0.6;
+            transition: opacity 0.3s, width 0.3s;
+        }
+
+        .edu-card:hover::before {
+            opacity: 1;
+            width: 6px;
+        }
+
+        .edu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.25);
+            background: rgba(30, 41, 59, 0.6);
+        }
+
+        .edu-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .edu-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .edu-info {
+            flex: 1;
+        }
+
+        .edu-card h3 {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .edu-degree {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .edu-duration {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 0;
+        }
+
+        .edu-footer {
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .edu-score {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .edu-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+            padding-top: 1rem;
+        }
+
+        .edu-skills .tag {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.7rem;
+            background: rgba(6, 182, 212, 0.15);
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Shiny Glass Effect for All Cards */
+        .skill-orb,
+        .project-card,
+        .phil-card,
+        .edu-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-orb::after,
+        .project-card::after,
+        .phil-card::after,
+        .edu-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 60%;
+            height: 200%;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    rgba(255, 255, 255, 0.15),
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            pointer-events: none;
+        }
+
+        .skill-orb:hover::after,
+        .project-card:hover::after,
+        .phil-card:hover::after,
+        .edu-card:hover::after {
+            animation: shineGlass 0.8s ease-out;
+        }
+
+        @keyframes shineGlass {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+
+        /* Enhanced glass border glow on hover */
+        .skill-orb:hover,
+        .project-card:hover,
+        .phil-card:hover,
+        .edu-card:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow:
+                0 25px 50px rgba(99, 102, 241, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1),
+                0 0 40px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(20deg) scale(1.1);
+        }
+
+        .theme-icon {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        /* Light Mode Styles */
+        body.light-mode {
+            background: #f8fafc;
+            color: #1e293b;
+            --primary: #4f46e5;
+            --secondary: #0ea5e9;
+            --accent: #8b5cf6;
+        }
+
+        body.light-mode .bg-animation {
+            background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
+        }
+
+        body.light-mode .bg-orb {
+            opacity: 0.2;
+        }
+
+        body.light-mode .grid-pattern {
+            background-image:
+                linear-gradient(rgba(79, 70, 229, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 70, 229, 0.05) 1px, transparent 1px);
+        }
+
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .nav-logo,
+        body.light-mode .nav-link {
+            color: #1e293b;
+        }
+
+        body.light-mode .nav-link:hover {
+            color: var(--primary);
+        }
+
+        body.light-mode .glitch {
+            background: linear-gradient(120deg, #4f46e5 0%, #8b5cf6 25%, #a855f7 50%, #0ea5e9 75%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        body.light-mode .subtitle,
+        body.light-mode .hero-description {
+            color: #475569;
+        }
+
+        body.light-mode .highlight-text {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        body.light-mode .btn-primary {
+            background: rgba(79, 70, 229, 0.1);
+            color: #1e293b;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.1);
+        }
+
+        body.light-mode .btn-primary:hover {
+            background: rgba(79, 70, 229, 0.15);
+        }
+
+        body.light-mode .section-title {
+            background: linear-gradient(to bottom, #1e293b, #475569);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light-mode .skill-orb,
+        body.light-mode .project-card,
+        body.light-mode .phil-card,
+        body.light-mode .edu-card {
+            background: rgba(255, 255, 255, 0.7);
+            border-color: rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        body.light-mode .skill-orb:hover,
+        body.light-mode .project-card:hover,
+        body.light-mode .phil-card:hover,
+        body.light-mode .edu-card:hover {
+            box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        body.light-mode .skill-orb h3,
+        body.light-mode .project-card h3,
+        body.light-mode .phil-card h3,
+        body.light-mode .edu-card h3 {
+            color: #1e293b;
+        }
+
+        body.light-mode .edu-degree,
+        body.light-mode .edu-score {
+            color: var(--primary);
+        }
+
+        body.light-mode .skill-orb p,
+        body.light-mode .project-card p,
+        body.light-mode .phil-card p,
+        body.light-mode .edu-duration {
+            color: #475569;
+        }
+
+        body.light-mode .tag,
+        body.light-mode .tech-badge {
+            background: rgba(79, 70, 229, 0.1);
+            color: #1e293b;
+            border-color: rgba(79, 70, 229, 0.2);
+        }
+
+        body.light-mode .terminal {
+            background: rgba(30, 41, 59, 1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        body.light-mode .social-btn {
+            background: rgba(255, 255, 255, 0.5);
+            color: #1e293b;
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .social-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        body.light-mode .theme-toggle {
+            background: rgba(0, 0, 0, 0.05);
+            color: #1e293b;
+            border-color: rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
+
 <body>
     <nav class="navbar">
         <a href="#" class="nav-logo">DK<span>R.</span></a>
         <div class="nav-links">
             <a href="#projects" class="nav-link">Work</a>
             <a href="#skills" class="nav-link">Skills</a>
+            <a href="#education" class="nav-link">Education</a>
             <a href="#contact" class="nav-link">Contact</a>
             <a href="./resume.pdf" target="_blank" class="nav-btn">Resume</a>
         </div>
     </nav>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="theme-icon">☀️</span>
+    </button>
 
     <div class="bg-animation">
         <div class="bg-orb orb-1"></div>
@@ -831,14 +1318,17 @@
     <section class="hero">
         <div class="hero-content">
             <h1 class="glitch">DEEPAK KUMAR RANA</h1>
-            <p class="subtitle">Breaking Software, <span class="highlight-text typing-effect">Building Quality</span></p>
+            <p class="subtitle">Breaking Software, <span class="highlight-text typing-effect">Building Quality</span>
+            </p>
             <p class="hero-description">
-                MCA Graduate • QA Engineer specializing in bulletproof test automation frameworks. 
+                MCA Graduate • QA Engineer specializing in bulletproof test automation frameworks.
                 <br>Turning complex manual tests into elegant, scalable automated solutions.
             </p>
             <div class="cta-buttons">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="./resume.pdf" target="_blank" class="btn btn-outline">Download CV</a>
+                <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
+                <a href="./resume.pdf" target="_blank" class="btn btn-primary">📄 Resume</a>
+                <a href="https://www.linkedin.com/in/deepak-6753z/" target="_blank" class="btn btn-primary">💼
+                    LinkedIn</a>
             </div>
         </div>
     </section>
@@ -846,10 +1336,12 @@
     <section class="section">
         <div class="container">
             <h2 class="section-title">Automation Strategy</h2>
-            
+
             <p class="phil-intro">
-                Effective automation isn't just about writing scripts; it's about <span class="highlight-clean">building trust</span>. 
-                My approach treats test code with the same rigor as production code—prioritizing modularity, stability, and speed to enable continuous delivery.
+                Effective automation isn't just about writing scripts; it's about <span class="highlight-clean">building
+                    trust</span>.
+                My approach treats test code with the same rigor as production code—prioritizing modularity, stability,
+                and speed to enable continuous delivery.
             </p>
 
             <div class="philosophy-grid">
@@ -857,7 +1349,9 @@
                     <div class="phil-icon">🛡️</div>
                     <h3>Deterministic Execution</h3>
                     <p>
-                        Flakiness is the enemy of QA. I design atomic tests with robust synchronization strategies (Fluent/Explicit waits) rather than hard sleeps. If a test fails in my framework, it implies a genuine product defect, not a script error.
+                        Flakiness is the enemy of QA. I design atomic tests with robust synchronization strategies
+                        (Fluent/Explicit waits) rather than hard sleeps. If a test fails in my framework, it implies a
+                        genuine product defect, not a script error.
                     </p>
                 </div>
 
@@ -865,7 +1359,9 @@
                     <div class="phil-icon">🏗️</div>
                     <h3>Scalable Architecture</h3>
                     <p>
-                        I strictly adhere to the <strong>Page Object Model</strong> and SOLID principles. By decoupling test logic from UI locators and utilizing Singleton drivers, I ensure that when the UI changes, maintenance takes minutes, not hours.
+                        I strictly adhere to the <strong>Page Object Model</strong> and SOLID principles. By decoupling
+                        test logic from UI locators and utilizing Singleton drivers, I ensure that when the UI changes,
+                        maintenance takes minutes, not hours.
                     </p>
                 </div>
 
@@ -873,7 +1369,9 @@
                     <div class="phil-icon">⚡</div>
                     <h3>Rapid Feedback Loops</h3>
                     <p>
-                        Automation is useless if it takes too long. I leverage <strong>TestNG Parallel Execution</strong> and Dockerized grids to slash runtime. This provides developers with immediate feedback in the CI pipeline, preventing bugs from merging.
+                        Automation is useless if it takes too long. I leverage <strong>TestNG Parallel
+                            Execution</strong> and Dockerized grids to slash runtime. This provides developers with
+                        immediate feedback in the CI pipeline, preventing bugs from merging.
                     </p>
                 </div>
             </div>
@@ -935,6 +1433,76 @@
         </div>
     </section>
 
+    <section class="section" id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Training</h2>
+            <div class="education-grid">
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <div class="edu-icon">🎯</div>
+                        <div class="edu-info">
+                            <h3>QSpiders - Software Testing Training</h3>
+                            <span class="edu-degree">Software Testing - Automation</span>
+                            <p class="edu-duration">📅 Jun 2025 - Jan 2026</p>
+                        </div>
+                    </div>
+                    <div class="edu-skills">
+                        <span class="tag">Manual Testing</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">API Testing</span>
+                        <span class="tag">Jira</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Selenium</span>
+                        <span class="tag">TestNG</span>
+                        <span class="tag">Cucumber</span>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <div class="edu-icon">🎓</div>
+                        <div class="edu-info">
+                            <h3>Gandhi Engineering College, Bhubaneswar</h3>
+                            <span class="edu-degree">Master's Degree - Computer Science (MCA)</span>
+                            <p class="edu-duration">📅 Aug 2023 - Jun 2025</p>
+                        </div>
+                    </div>
+                    <div class="edu-footer">
+                        <span class="edu-score">CGPA: 8.96</span>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <div class="edu-icon">🔬</div>
+                        <div class="edu-info">
+                            <h3>Fakir Mohan (FM) University, Baleswar</h3>
+                            <span class="edu-degree">Bachelor of Science - BS, Physics</span>
+                            <p class="edu-duration">📅 Aug 2020 - Jun 2023</p>
+                        </div>
+                    </div>
+                    <div class="edu-footer">
+                        <span class="edu-score">CGPA: 7.96</span>
+                    </div>
+                </div>
+
+                <div class="edu-card">
+                    <div class="edu-header">
+                        <div class="edu-icon">📚</div>
+                        <div class="edu-info">
+                            <h3>Jhadeswar +2 Science Residential College</h3>
+                            <span class="edu-degree">CHSE - Science</span>
+                            <p class="edu-duration">📅 Sep 2018 - Mar 2020</p>
+                        </div>
+                    </div>
+                    <div class="edu-footer">
+                        <span class="edu-score">Percentage: 87.5%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="section" id="projects">
         <div class="container">
             <h2 class="section-title">Featured Work</h2>
@@ -942,7 +1510,8 @@
                 <div class="project-card">
                     <div class="project-number">01</div>
                     <h3>Hybrid Test Framework</h3>
-                    <p>A production-ready automation framework engineered for OrangeHRM. Features include parallel execution, ExtentReports, and CI/CD integration.</p>
+                    <p>A production-ready automation framework engineered for OrangeHRM. Features include parallel
+                        execution, ExtentReports, and CI/CD integration.</p>
                     <div class="tech-stack">
                         <span class="tech-badge">Java</span>
                         <span class="tech-badge">Selenium</span>
@@ -956,7 +1525,8 @@
                 <div class="project-card">
                     <div class="project-number">02</div>
                     <h3>SmartCity Platform</h3>
-                    <p>Full-stack application connecting city services. Built comprehensive test suites for UI validation and API endpoints ensuring 99% uptime reliability.</p>
+                    <p>Full-stack application connecting city services. Built comprehensive test suites for UI
+                        validation and API endpoints ensuring 99% uptime reliability.</p>
                     <div class="tech-stack">
                         <span class="tech-badge">React</span>
                         <span class="tech-badge">Spring Boot</span>
@@ -974,14 +1544,6 @@
     <section class="section" id="contact">
         <div class="container">
             <h2 class="section-title">Let's Connect</h2>
-            <div class="terminal">
-                <div class="terminal-header">
-                    <div class="dot dot-red"></div>
-                    <div class="dot dot-yellow"></div>
-                    <div class="dot dot-green"></div>
-                </div>
-                <div class="terminal-content" id="terminal-box"></div>
-            </div>
             <div class="contact-links">
                 <a href="mailto:contact.deepakrana.work@gmail.com" class="social-btn">
                     <span>📧</span> Send Email
@@ -992,6 +1554,17 @@
                 <a href="https://github.com/x9code" target="_blank" class="social-btn">
                     <span>💻</span> GitHub
                 </a>
+                <a href="https://www.instagram.com/deepakrana430" target="_blank" class="social-btn">
+                    <span>📸</span> Instagram
+                </a>
+            </div>
+            <div class="terminal">
+                <div class="terminal-header">
+                    <div class="dot dot-red"></div>
+                    <div class="dot dot-yellow"></div>
+                    <div class="dot dot-green"></div>
+                </div>
+                <div class="terminal-content" id="terminal-box"></div>
             </div>
         </div>
     </section>
@@ -1000,7 +1573,7 @@
         // Create floating particles
         function createParticles() {
             const count = 20;
-            for(let i = 0; i < count; i++) {
+            for (let i = 0; i < count; i++) {
                 const particle = document.createElement('div');
                 particle.className = 'particle';
                 particle.style.left = Math.random() * 100 + '%';
@@ -1014,13 +1587,13 @@
         // Typing Effect for Hero
         const typingElement = document.querySelector('.typing-effect');
         const phrases = ["Building Quality", "Preventing Bugs", "Automating Tests"];
-        let phraseIndex = 0; 
-        let charIndex = 0; 
+        let phraseIndex = 0;
+        let charIndex = 0;
         let isDeleting = false;
 
         function typeHero() {
             const current = phrases[phraseIndex];
-            if(isDeleting) {
+            if (isDeleting) {
                 typingElement.textContent = current.substring(0, charIndex - 1);
                 charIndex--;
             } else {
@@ -1028,10 +1601,10 @@
                 charIndex++;
             }
 
-            if(!isDeleting && charIndex === current.length) {
+            if (!isDeleting && charIndex === current.length) {
                 isDeleting = true;
                 setTimeout(typeHero, 2000);
-            } else if(isDeleting && charIndex === 0) {
+            } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
                 phraseIndex = (phraseIndex + 1) % phrases.length;
                 setTimeout(typeHero, 500);
@@ -1044,10 +1617,29 @@
         // Terminal Typing
         const terminalBox = document.getElementById('terminal-box');
         const lines = [
-            { text: "deepak@qa:~$ grep 'skills' profile.txt", type: 'cmd' },
-            { text: "Automation, Java, Selenium, CI/CD, Problem Solving", type: 'out' },
-            { text: "deepak@qa:~$ ./contact_me.sh", type: 'cmd' },
-            { text: "Initiating connection... Email: contact.deepakrana.work@gmail.com", type: 'out' },
+            { text: "deepak@qa:~$ cat about_me.txt", type: 'cmd' },
+            { text: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", type: 'out' },
+            { text: "  👤 DEEPAK KUMAR RANA | Automation Engineer", type: 'out' },
+            { text: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━", type: 'out' },
+            { text: "", type: 'out' },
+            { text: "deepak@qa:~$ ./check_status.sh", type: 'cmd' },
+            { text: "💼 Role: Automation Engineer", type: 'out' },
+            { text: "📍 Location: India", type: 'out' },
+            { text: "� Education: MCA Graduate | QSpiders Trained", type: 'out' },
+            { text: "", type: 'out' },
+            { text: "deepak@qa:~$ ls -la skills/", type: 'cmd' },
+            { text: "drwxr-xr-x  automation/   [Selenium, TestNG, Cucumber]", type: 'out' },
+            { text: "drwxr-xr-x  languages/    [Java, SQL]", type: 'out' },
+            { text: "drwxr-xr-x  tools/        [Maven, Git, Jira, Jenkins]", type: 'out' },
+            { text: "drwxr-xr-x  frameworks/   [POM, Data-Driven, Hybrid]", type: 'out' },
+            { text: "", type: 'out' },
+            { text: "deepak@qa:~$ echo $CONTACT_INFO", type: 'cmd' },
+            { text: "📧 contact.deepakrana.work@gmail.com", type: 'out' },
+            { text: "💼 linkedin.com/in/deepak-6753z", type: 'out' },
+            { text: "💻 github.com/x9code", type: 'out' },
+            { text: "", type: 'out' },
+            { text: "deepak@qa:~$ echo 'Let's collaborate!'", type: 'cmd' },
+            { text: "🤝 Open for networking & collaboration!", type: 'out' },
             { text: "deepak@qa:~$ ", type: 'cmd' }
         ];
 
@@ -1074,7 +1666,7 @@
             if (current.type === 'cmd') {
                 const promptHtml = '<span class="path">deepak@qa</span>:<span class="path">~</span>$ ';
                 const textToType = current.text.replace("deepak@qa:~$ ", "");
-                
+
                 if (textToType === "") {
                     div.innerHTML = promptHtml;
                     lineIdx++;
@@ -1100,7 +1692,7 @@
         }
 
         const obs = new IntersectionObserver((entries) => {
-            if(entries[0].isIntersecting && !started) {
+            if (entries[0].isIntersecting && !started) {
                 started = true;
                 typeTerminal();
             }
@@ -1110,7 +1702,7 @@
         // Fade-in animations
         const fadeObs = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if(entry.isIntersecting) {
+                if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
                     entry.target.style.transform = 'translateY(0)';
                 }
@@ -1123,6 +1715,24 @@
             el.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
             fadeObs.observe(el);
         });
+
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+        const savedTheme = localStorage.getItem('theme');
+
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeIcon.textContent = '🌑';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            themeIcon.textContent = isLight ? '🌑' : '☀️';
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
     </script>
 </body>
+
 </html>
