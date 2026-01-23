@@ -1363,14 +1363,110 @@
 
         /* Sunday uses Default (:root) variables */
 
-        /* Light Mode Styles */
+        /* Light Mode Styles (Base) */
         body.light-mode {
             background: #f8fafc;
             color: #1e293b;
+            /* Default Light Theme (Indigo) */
             --primary: #4f46e5;
             --secondary: #0ea5e9;
             --accent: #8b5cf6;
         }
+
+        /* Light Mode Theme Overrides */
+
+        /* Monday: Nature Light (Forest) */
+        body.light-mode.theme-1 {
+            --primary: #059669;
+            --secondary: #166534;
+            --accent: #84cc16;
+            background: linear-gradient(135deg, #e6fffa 0%, #f0fff4 100%);
+            /* Soft Mint/Honeydew */
+        }
+
+        /* Tuesday: Volcano Light (Brick/Orange) */
+        body.light-mode.theme-2 {
+            --primary: #dc2626;
+            --secondary: #ea580c;
+            --accent: #f87171;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff7ed 100%);
+            /* Soft Rose/Orange */
+        }
+
+        /* Wednesday: Ocean Light (Teal/Blue) */
+        body.light-mode.theme-3 {
+            --primary: #0891b2;
+            --secondary: #2563eb;
+            --accent: #06b6d4;
+            background: linear-gradient(135deg, #e0f2fe 0%, #e6fffa 100%);
+            /* Pale Sky/Teal */
+        }
+
+        /* Thursday: Synthwave Light (Magenta/Violet) */
+        body.light-mode.theme-4 {
+            --primary: #c026d3;
+            --secondary: #7c3aed;
+            --accent: #e879f9;
+            background: linear-gradient(135deg, #fae8ff 0%, #f3e8ff 100%);
+            /* Pale Fuchsia/Violet */
+        }
+
+        /* Friday: Sunset Light (Burnt Orange) */
+        body.light-mode.theme-5 {
+            --primary: #d97706;
+            --secondary: #dc2626;
+            --accent: #f59e0b;
+            background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 100%);
+            /* Amber/Orange tint */
+        }
+
+        /* Saturday: Cyber Light (Dark Green) */
+        body.light-mode.theme-6 {
+            --primary: #15803d;
+            --secondary: #166534;
+            --accent: #16a34a;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            /* Mint/Green tint */
+        }
+
+        /* Premium Light Themes */
+
+        /* League Light (Bronze/Navy) */
+        body.light-mode.theme-7 {
+            --primary: #a16207;
+            --secondary: #1e3a8a;
+            --accent: #0d9488;
+            background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+            /* Amber/Sky pastel */
+        }
+
+        /* Anime Light (Crimson/Teal) */
+        body.light-mode.theme-8 {
+            --primary: #db2777;
+            --secondary: #0d9488;
+            --accent: #f472b6;
+            background: linear-gradient(135deg, #fce7f3 0%, #ccfbf1 100%);
+            /* Pink/Teal pastel */
+        }
+
+        /* Cyberpunk Light (Gold/Royal) */
+        body.light-mode.theme-9 {
+            --primary: #ca8a04;
+            --secondary: #2563eb;
+            --accent: #eab308;
+            background: linear-gradient(135deg, #fefce8 0%, #e0f2fe 100%);
+            /* Yellow/Blue pastel */
+        }
+
+        /* Sakura Light (Hot Pink/Rose) */
+        body.light-mode.theme-10 {
+            --primary: #ec4899;
+            --secondary: #be123c;
+            --accent: #f472b6;
+            background: linear-gradient(135deg, #ffe4e6 0%, #fce7f3 100%);
+            /* Rose/Pink pastel */
+        }
+
 
         body.light-mode .bg-animation {
             background: linear-gradient(135deg, #e2e8f0 0%, #f1f5f9 100%);
@@ -2159,12 +2255,8 @@
         });
 
         function switchToTheme(index) {
-            // Force Dark Mode if in Light Mode
-            if (document.body.classList.contains('light-mode')) {
-                document.body.classList.remove('light-mode');
-                themeIcon.textContent = '☀️';
-                localStorage.setItem('theme', 'dark');
-            }
+            // NOTE: Removed "Force Dark Mode" Logic
+            // We now allow switching themes while staying in Light Mode
             applyTheme(index);
         }
 
