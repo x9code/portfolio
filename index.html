@@ -1290,6 +1290,10 @@
             border-color: rgba(0, 0, 0, 0.1);
         }
 
+        .menu-btn {
+            display: none;
+        }
+
         /* Responsive Media Queries */
         @media (max-width: 768px) {
 
@@ -1302,6 +1306,11 @@
                 display: block;
                 cursor: pointer;
                 z-index: 1001;
+                position: relative;
+            }
+
+            body.light-mode .bar {
+                background: #1e293b;
             }
 
             .bar {
