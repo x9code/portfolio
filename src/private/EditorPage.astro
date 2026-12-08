@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResumeEditor from '../components/ResumeEditor';
+import seed from '../data/resume.json';
+import { parseResume } from '../data/resume-model';
+---
+<Layout active="editor" title="Private résumé editor | Deepak Rana" description="Private résumé workspace.">
+  <main id="main" class="wrap interior">
+    <header class="page-intro">
+      <p class="kicker">Private workspace</p>
+      <h1>Résumé editor</h1>
+      <p>Tailor a draft for any role, then print it or decide what to publish. Drafts stay in this browser until you export them.</p>
+    </header>
+    <ResumeEditor initial={parseResume(seed)} client:load />
+    <noscript><p>Enable JavaScript to edit your résumé. The public résumé does not require it.</p></noscript>
+  </main>
+</Layout>

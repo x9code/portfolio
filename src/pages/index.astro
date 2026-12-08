@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResumeSheet from '../components/ResumeSheet';
+import initial from '../data/resume.json';
+import { parseResume } from '../data/resume-model';
+const resume = parseResume(initial);
+---
+<Layout active="resume" title={resume.name + ' | Résumé'} description={resume.title + ' résumé and selected QA automation work.'}>
+  <main id="main" class="wrap">
+    <section class="hero resume-hero reveal" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="kicker">{resume.title}</p><h1 id="intro-title">{resume.name}</h1><p>{resume.summary}</p>
+        <div class="actions">
+          <a class="button primary" href="#resume">Read résumé</a>
+          <button hidden type="button" class="button secondary" id="print-resume">Print / save PDF</button>
+          <noscript><a class="button secondary" href="/resume.pdf">Original PDF</a></noscript>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="doc-card"><i></i><b></b><b></b><b></b></div>
+        <div class="art-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+      </div>
+    </section>
+    <ResumeSheet data={resume} />
+  </main>
+</Layout>
+<script>
+  const oldSections: Record<string,string> = { '#projects':'/work/', '#skills':'#toolkit', '#contact':'/about/#contact' };
+  function routeLegacyHash() {
+    const hash = location.hash;
+    if (!Object.hasOwn(oldSections, hash)) return;
+    const target = oldSections[hash];
+    if (!target.startsWith('#') || document.querySelector(target)) location.replace(target);
+  }
+  routeLegacyHash();
+  addEventListener('hashchange', routeLegacyHash);
+  const button = document.querySelector<HTMLButtonElement>('#print-resume');
+  if (button) {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+  }
+</script>

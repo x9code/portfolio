@@ -1,0 +1,50 @@
+{
+  "name": "Deepak Kumar Rana",
+  "title": "QA Automation Engineer",
+  "email": "contact.deepakrana.work@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/deepak-6753z/",
+  "github": "https://github.com/x9code",
+  "summary": "I write automated tests that make regressions easier to catch and failures easier to investigate. My focus is C#, NUnit, and reliable browser and API checks.",
+  "skills": "C#, .NET, NUnit, Selenium WebDriver\nREST APIs, Postman, SQL\nJava, TestNG, Maven, Git, Jira",
+  "experience": [],
+  "projects": [
+    {
+      "title": "C# Automation Practice",
+      "detail": "C# · NUnit · Selenium",
+      "description": "Practiced browser synchronization, configuration-driven testing, and diagnosing failures that pass on retry.",
+      "url": "https://github.com/x9code/CShrapSeleniumPrograms"
+    },
+    {
+      "title": "OrangeHRM Automation",
+      "detail": "Java · Selenium · TestNG",
+      "description": "Built browser checks using Page Objects, reusable setup, and ExtentReports.",
+      "url": "https://github.com/x9code/HybridAutomationFramework"
+    },
+    {
+      "title": "Smart City Platform",
+      "detail": "Team capstone · React · Express",
+      "description": "Collaborated on a prototype for exploring city services and dashboard data.",
+      "url": "https://github.com/x9code/Smart_City"
+    }
+  ],
+  "education": [
+    {
+      "title": "Master of Computer Applications",
+      "detail": "Gandhi Engineering College · 2023–2025",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "Software Testing Training",
+      "detail": "QSpiders · 2025–2026",
+      "description": "",
+      "url": ""
+    },
+    {
+      "title": "B.Sc. in Physics",
+      "detail": "Fakir Mohan University · 2020–2023",
+      "description": "",
+      "url": ""
+    }
+  ]
+}
