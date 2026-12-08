@@ -1,0 +1,31 @@
+---
+import '../styles/site.css';
+interface Props { active: 'resume' | 'work' | 'about' | 'editor'; title: string; description: string }
+const { active, title, description } = Astro.props;
+const tabs = [
+  { id: 'resume', label: 'Résumé', href: '/' },
+  { id: 'work', label: 'Work', href: '/work/' },
+  { id: 'about', label: 'About', href: '/about/' }
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8fd">
+  <meta name="description" content={description}>
+  {active === 'editor' && <meta name="robots" content="noindex, nofollow">}
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body id="top" class={'page-' + active}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-wrap">
+  <a class="brand" href="/"><img src="/favicon.svg" width="38" height="38" alt=""><span>Deepak Rana</span></a>
+  <nav aria-label="Main navigation">{tabs.map(({id,label,href}) => <a href={href} aria-current={active===id ? 'page' : undefined}>{label}</a>)}</nav>
+</div></header>
+<slot />
+<footer class="site-footer wrap"><span>Deepak Kumar Rana</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

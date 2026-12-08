@@ -1,22 +1,30 @@
 # Deepak Kumar Rana | QA Automation Portfolio
 
-A responsive, static portfolio built with HTML and CSS. No package install, JavaScript, or build step is needed.
+A résumé-first, multipage portfolio built with **Astro, TypeScript, and React**. Astro renders the public pages to static HTML. React hydrates only the private editing workspace. The public pages do not need JavaScript to show the résumé, work, or contact information.
 
-## Preview locally
+## Run locally
 
-Open `index.html` directly in your browser, or serve the repository from its root:
+Use Node.js 24 and npm:
 
 ```sh
-python -m http.server 8000
+npm ci
+npm run dev
+npm run check
+npm test
+npm run build
 ```
 
-Then visit http://localhost:8000. On Windows, use `py -m http.server 8000` if Python is installed through its launcher.
+`dist/` is the production output. On Vercel use the Astro preset with `npm run build` and the default `dist` output. No backend, accounts, or environment variables are required for the public build.
 
-## Update content
+| Location | What it controls |
+| --- | --- |
+| `src/data/resume.json` | Published résumé: profile, skills, experience, projects, and education |
+| `src/pages/` | Résumé at `/`, Work at `/work/`, About/contact at `/about/` |
+| `src/styles/site.css` | Pastel palette, responsive layouts, motion, and PDF print styles |
+| `public/resume.pdf` | Preserved original PDF at the existing URL; the web résumé prints from live data |
 
-- `index.html`: profile, projects, skills, education, and contact links.
-- `style.css`: design tokens, component styles, and responsive layouts.
-- `resume.pdf`: the downloadable résumé. Keep the filename when replacing the PDF.
-- `favicon.svg`: the site icon.
+## Update your résumé
 
-The production domain is [hellodeepak.site](https://www.hellodeepak.site/).
+Use your private résumé editor to tailor a draft and print or save it as PDF. Drafts are saved in the current browser, not synced across devices. Download/import JSON for a portable backup. To publish selected changes, copy the JSON into `src/data/resume.json` in GitHub while signed in with repository write access, or replace it locally and commit. Push/merge to your production deployment branch only when ready.
+
+To build the editor for local use, set `PRIVATE_PREVIEW=1` before running `npm run dev` and open `/resume-editor/`. The environment flag only includes the route; it is not authentication. Never enable it on a public deployment. The hosted editor is on a separate owner-private preview, not the public site.

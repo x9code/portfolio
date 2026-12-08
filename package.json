@@ -1,0 +1,37 @@
+{
+  "name": "deepak-portfolio",
+  "version": "1.0.0",
+  "description": "Résumé-first QA automation portfolio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/x9code/portfolio.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/x9code/portfolio/issues"
+  },
+  "homepage": "https://github.com/x9code/portfolio#readme",
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "astro": "^7.4.14",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}
