@@ -1,19 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ResumeSheet from '../components/ResumeSheet';
-import initial from '../data/resume.json';
-import { parseResume } from '../data/resume-model';
-const resume = parseResume(initial);
+const resumeUrl = '/resume.pdf';
 ---
-<Layout active="resume" title={resume.name + ' | Résumé'} description={resume.title + ' résumé and selected QA automation work.'}>
+<Layout active="resume" title="Deepak Kumar Rana | Résumé" description="Open or download Deepak Kumar Rana’s résumé.">
   <main id="main" class="wrap">
     <section class="hero resume-hero reveal" aria-labelledby="intro-title">
       <div class="hero-copy">
-        <p class="kicker">{resume.title}</p><h1 id="intro-title">{resume.name}</h1><p>{resume.summary}</p>
+        <p class="kicker">Résumé</p><h1 id="intro-title">Deepak Kumar Rana</h1>
+        <p>View or download my résumé.</p>
         <div class="actions">
-          <a class="button primary" href="#resume">Read résumé</a>
-          <button hidden type="button" class="button secondary" id="print-resume">Print / save PDF</button>
-          <noscript><a class="button secondary" href="/resume.pdf">Original PDF</a></noscript>
+          <a class="button primary" href={resumeUrl}>Open résumé (PDF)</a>
+          <a class="button secondary" href={resumeUrl} download="Deepak-Kumar-Rana-Resume.pdf">Download PDF</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -22,11 +19,13 @@ const resume = parseResume(initial);
         <div class="art-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
       </div>
     </section>
-    <ResumeSheet data={resume} />
+    <section id="resume" class="resume-preview" aria-label="Résumé preview">
+      <iframe src={resumeUrl} title="Deepak Kumar Rana’s original résumé (PDF)" loading="lazy"></iframe>
+    </section>
   </main>
 </Layout>
 <script>
-  const oldSections: Record<string,string> = { '#projects':'/work/', '#skills':'#toolkit', '#contact':'/about/#contact' };
+  const oldSections: Record<string,string> = { '#projects':'/work/', '#skills':'/resume.pdf', '#contact':'/about/#contact' };
   function routeLegacyHash() {
     const hash = location.hash;
     if (!Object.hasOwn(oldSections, hash)) return;
@@ -35,9 +34,8 @@ const resume = parseResume(initial);
   }
   routeLegacyHash();
   addEventListener('hashchange', routeLegacyHash);
-  const button = document.querySelector<HTMLButtonElement>('#print-resume');
-  if (button) {
-    button.hidden = false;
-    button.addEventListener('click', () => window.print());
-  }
 </script>
+<style>
+  .resume-preview iframe { display: block; width: 100%; height: 80vh; min-height: 32rem; border: 0; border-radius: 1rem; background: white; }
+  @media (max-width: 640px) { .resume-preview { display: none; } }
+</style>
