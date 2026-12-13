@@ -74,49 +74,45 @@ const projects = [
 <style>
   .showcase { margin-top: clamp(2.8rem, 6vw, 5.5rem); }
   .showcase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2.3vw, 1.65rem); align-items: start; }
-  .showcase-card { border: 1px solid var(--line); border-radius: .75rem; background: var(--paper); }
+  .showcase-card { border: 2px solid var(--ink); background: var(--paper); box-shadow: 5px 5px var(--ink); }
   .showcase-art {
     display: grid;
     place-items: center;
     height: clamp(8.5rem, 22vw, 12rem);
     overflow: hidden;
-    border-radius: .7rem .7rem 0 0;
+    border-bottom: 2px solid var(--ink);
   }
-  .folio .showcase-art { background: radial-gradient(ellipse at 50% 80%, #f8ebdb, #ceab99); }
-  .drive .showcase-art { background: radial-gradient(ellipse at 53% 50%, #564884, #27223e 78%); }
+  .folio .showcase-art { background: repeating-conic-gradient(#f1bc9d 0 25%, #f8ccac 0 50%) 0 / 32px 32px; }
+  .drive .showcase-art { background: repeating-conic-gradient(#3b2b59 0 25%, #443263 0 50%) 0 / 32px 32px; }
   .folio-illustration { position: relative; width: 12.5rem; height: 7.4rem; }
   .folio-editor, .folio-paper {
     position: absolute;
     display: grid;
     align-content: start;
     gap: .42rem;
-    box-shadow: 0 .65rem 1.3rem #3e231a32;
+    border: 2px solid #643c46;
+    box-shadow: 5px 5px #8d5261;
   }
   .folio-editor {
     top: .95rem;
     left: 0;
     width: 7.8rem;
     padding: .9rem 1rem;
-    border: 1px solid #fff9;
-    border-radius: .4rem;
-    background: #e5c8b7;
-    transform: rotate(-9deg);
+    background: #ef9e87;
   }
   .folio-paper {
     inset: 0 0 0 auto;
     width: 5.3rem;
     padding: .9rem .73rem;
-    border-radius: .13rem;
     background: #fffdf5;
-    transform: rotate(10deg);
   }
-  .folio-editor > span, .folio-paper span { height: .23rem; border-radius: .25rem; background: #91746a; }
+  .folio-editor > span, .folio-paper span { height: .23rem; background: #91746a; }
   .folio-editor > span:first-child { width: 58%; height: .4rem; background: #633f39; }
   .folio-editor > span:nth-child(3), .folio-paper span:last-child { width: 68%; }
   .folio-paper i { width: 72%; height: .68rem; margin-bottom: .35rem; border-bottom: 1px solid #9a6256; background: #643a36; }
   .folio-paper span:nth-of-type(3) { width: 84%; margin-top: .45rem; }
   .folio-swatches { display: flex; gap: .33rem; margin-top: .4rem; }
-  .folio-swatches i { width: .7rem; height: .7rem; border-radius: 50%; background: #7e403b; }
+  .folio-swatches i { width: .7rem; height: .7rem; background: #7e403b; }
   .folio-swatches i:nth-child(2) { background: #526953; }
   .folio-swatches i:nth-child(3) { background: #564e7b; }
 
@@ -124,12 +120,16 @@ const projects = [
   .drive-disc {
     width: 7.3rem;
     aspect-ratio: 1;
-    border: 1px solid #b6a5e7;
-    border-radius: 50%;
+    clip-path: polygon(
+      34% 0, 66% 0, 66% 8%, 83% 8%, 83% 17%, 92% 17%, 92% 34%,
+      100% 34%, 100% 66%, 92% 66%, 92% 83%, 83% 83%, 83% 92%, 66% 92%, 66% 100%,
+      34% 100%, 34% 92%, 17% 92%, 17% 83%, 8% 83%, 8% 66%,
+      0 66%, 0 34%, 8% 34%, 8% 17%, 17% 17%, 17% 8%, 34% 8%
+    );
     background:
-      radial-gradient(circle, #e9dcff 0 4%, #bda3ff 5% 22%, transparent 23%),
-      repeating-radial-gradient(circle, #2e254e 0 .18rem, #4e4172 .21rem .27rem, #302650 .29rem .38rem);
-    box-shadow: 0 .75rem 1.7rem #141024a0;
+      linear-gradient(#efe0ff, #efe0ff) center / 12% 12% no-repeat,
+      linear-gradient(#aa7ee7, #aa7ee7) center / 30% 30% no-repeat,
+      repeating-radial-gradient(circle, #241934 0 .35rem, #6c5291 .35rem .47rem);
   }
   .drive-wave {
     position: absolute;
@@ -140,12 +140,11 @@ const projects = [
     gap: .22rem;
     height: 3.1rem;
     padding: .55rem .65rem;
-    border: 1px solid #c2ace68c;
-    border-radius: .5rem;
-    background: #30264ae6;
-    box-shadow: 0 .48rem .9rem #14102480;
+    border: 2px solid #bda3ef;
+    background: #2a1c42;
+    box-shadow: 4px 4px #1b122a;
   }
-  .drive-wave span { width: .19rem; height: var(--height); border-radius: 1rem; background: #dac5ff; }
+  .drive-wave span { width: .23rem; height: var(--height); background: #dac5ff; }
 
   .showcase-copy { padding: clamp(1rem, 3vw, 1.65rem); }
   .showcase-copy h3 { margin-top: .3rem; font-size: clamp(1.8rem, 3.3vw, 2.55rem); }

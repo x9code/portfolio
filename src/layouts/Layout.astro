@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/pixel.css';
 
 interface Props {
   active: 'home' | 'work' | 'about' | 'editor';
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { active, title, description, project = false } = Astro.props;
+const pixel = active !== 'editor';
+const favicon = pixel ? '/favicon-pixel.svg' : '/favicon.svg';
 const tabs = [
   { id: 'work', label: 'Work', href: '/work/' },
   { id: 'about', label: 'About', href: '/about/' },
@@ -19,21 +22,21 @@ const tabs = [
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121a17">
+  <meta name="theme-color" content={pixel ? '#211732' : '#121a17'}>
   <meta name="description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   {active === 'editor' && <meta name="robots" content="noindex, nofollow">}
   <title>{title}</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href={favicon} type="image/svg+xml">
 </head>
-<body id="top" class={'page-' + active}>
+<body id="top" class:list={['page-' + active, { 'pixel-site': pixel }]}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header dark">
     <div class="wrap nav-wrap">
       <a class="brand" href="/" aria-current={active === 'home' ? 'page' : undefined}>
-        <img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38">
+        <img class="brand-mark" src={favicon} alt="" width="38" height="38">
         <span class="brand-name">Deepak Rana</span>
       </a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -47,7 +50,7 @@ const tabs = [
   <slot />
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="38" height="38">Deepak Kumar Rana</a>
+      <a class="brand" href="/"><img class="brand-mark" src={favicon} alt="" width="38" height="38">Deepak Kumar Rana</a>
       <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
