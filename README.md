@@ -1,10 +1,10 @@
 # Deepak Kumar Rana | QA Automation Portfolio
 
-A résumé-first, multipage portfolio built with **Astro, TypeScript, and React**. Astro renders the public pages to static HTML. React hydrates only the private editing workspace. The public pages do not need JavaScript to show the résumé, work, or contact information.
+A static Astro portfolio featuring QA automation projects, an OrangeHRM case study, and a downloadable résumé. React runs in the optional résumé editor.
 
 ## Run locally
 
-Use Node.js 24 and npm:
+Use Node.js 24 and npm.
 
 ```sh
 npm ci
@@ -14,17 +14,19 @@ npm test
 npm run build
 ```
 
-`dist/` is the production output. On Vercel use the Astro preset with `npm run build` and the default `dist` output. No backend, accounts, or environment variables are required for the public build.
+The production build is written to `dist/`. On Vercel, use the Astro preset.
 
-| Location | What it controls |
+| Location | What to edit |
 | --- | --- |
-| `src/data/resume.json` | Published résumé: profile, skills, experience, projects, and education |
-| `src/pages/` | Résumé at `/`, Work at `/work/`, About/contact at `/about/` |
-| `src/styles/site.css` | Pastel palette, responsive layouts, motion, and PDF print styles |
-| `public/resume.pdf` | Preserved original PDF at the existing URL; the web résumé prints from live data |
+| `src/pages/index.astro` | Homepage introduction and core toolkit |
+| `src/pages/work/orangehrm.astro` | OrangeHRM case study |
+| `src/data/resume.json` | Contact links, projects, education, and résumé editor defaults |
+| `src/data/projects.ts` | Featured project and project links |
+| `src/styles/site.css` | Public layout and visual styles |
+| `public/resume.pdf` | PDF linked from the public site |
 
-## Update your résumé
+## Draft a résumé
 
-Use your private résumé editor to tailor a draft and print or save it as PDF. Drafts are saved in the current browser, not synced across devices. Download/import JSON for a portable backup. To publish selected changes, copy the JSON into `src/data/resume.json` in GitHub while signed in with repository write access, or replace it locally and commit. Push/merge to your production deployment branch only when ready.
+Run the development server with `PRIVATE_PREVIEW=1` and open `/resume-editor/`. Drafts are stored in the current browser. Export JSON for a portable backup or use the editor’s print action to save a PDF. To replace the public PDF, update `public/resume.pdf`.
 
-To build the editor for local use, set `PRIVATE_PREVIEW=1` before running `npm run dev` and open `/resume-editor/`. The environment flag only includes the route; it is not authentication. Never enable it on a public deployment. The hosted editor is on a separate owner-private preview, not the public site.
+The flag includes the editor route and provides no authentication. Leave it unset on public deployments.

@@ -1,41 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const resumeUrl = '/resume.pdf';
+import Contact from '../components/Contact.astro';
+import FrameworkFlow from '../components/FrameworkFlow.astro';
+import ProjectList from '../components/ProjectList.astro';
+import resume from '../data/resume.json';
 ---
-<Layout active="resume" title="Deepak Kumar Rana | Résumé" description="Open or download Deepak Kumar Rana’s résumé.">
-  <main id="main" class="wrap">
-    <section class="hero resume-hero reveal" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <p class="kicker">Résumé</p><h1 id="intro-title">Deepak Kumar Rana</h1>
-        <p>View or download my résumé.</p>
-        <div class="actions">
-          <a class="button primary" href={resumeUrl}>Open résumé (PDF)</a>
-          <a class="button secondary" href={resumeUrl} download="Deepak-Kumar-Rana-Resume.pdf">Download PDF</a>
+<Layout active="home" title={`${resume.name} | ${resume.title}`} description={resume.summary}>
+  <main id="main">
+    <section class="hero dark" aria-labelledby="intro-title">
+      <div class="wrap hero-inner">
+        <div>
+          <p class="eyebrow">{resume.title}</p>
+          <h1 id="intro-title">Deepak Kumar<br class="hero-break"> <span>Rana.</span></h1>
+          <p class="hero-summary">I build automated tests that make regressions easier to catch and failures easier to investigate.</p>
+          <div class="actions">
+            <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a id="resume" class="button secondary" href="/resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="doc-card"><i></i><b></b><b></b><b></b></div>
-        <div class="art-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></div>
+        <FrameworkFlow />
       </div>
     </section>
-    <section id="resume" class="resume-preview" aria-label="Résumé preview">
-      <iframe src={resumeUrl} title="Deepak Kumar Rana’s original résumé (PDF)" loading="lazy"></iframe>
+
+    <section class="toolkit" id="skills" aria-label="Testing toolkit">
+      <div class="wrap toolkit-inner">
+        <p class="eyebrow">Testing toolkit</p>
+        <ul aria-label="Core tools"><li>C# / .NET</li><li>NUnit</li><li>Selenium</li><li>Postman</li><li>SQL</li></ul>
+      </div>
     </section>
+
+    <section class="wrap section-space" id="projects" aria-labelledby="work-title">
+      <header class="section-heading">
+        <h2 id="work-title">Selected work</h2>
+        <p>Browser automation, C# practice, and a team capstone.</p>
+      </header>
+      <ProjectList heading="h3" />
+    </section>
+
+    <Contact />
   </main>
 </Layout>
-<script>
-  const oldSections: Record<string,string> = { '#projects':'/work/', '#skills':'/resume.pdf', '#contact':'/about/#contact' };
-  function routeLegacyHash() {
-    const hash = location.hash;
-    if (!Object.hasOwn(oldSections, hash)) return;
-    const target = oldSections[hash];
-    if (!target.startsWith('#') || document.querySelector(target)) location.replace(target);
-  }
-  routeLegacyHash();
-  addEventListener('hashchange', routeLegacyHash);
-</script>
-<style>
-  .resume-preview iframe { display: block; width: 100%; height: 80vh; min-height: 32rem; border: 0; border-radius: 1rem; background: white; }
-  @media (max-width: 640px) { .resume-preview { display: none; } }
-</style>

@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FrameworkFlow from '../../components/FrameworkFlow.astro';
+import { orangeHrmSource } from '../../data/projects';
+
+---
+<Layout active="work" project title="OrangeHRM Automation | Deepak Rana" description="How Deepak Kumar Rana organized browser checks and failure reporting for OrangeHRM using Selenium and TestNG.">
+  <main id="main" class="wrap interior">
+    <a class="text-link back-link" href="/work/"><span aria-hidden="true">←</span> All work</a>
+    <header class="page-intro">
+      <p class="eyebrow">Test automation case study</p>
+      <h1>OrangeHRM Automation</h1>
+      <p>A Selenium framework for testing HR workflows in the OrangeHRM demo application.</p>
+    </header>
+    <div class="case-grid">
+      <div class="case-story">
+        <section aria-labelledby="scope">
+          <h2 id="scope">What I tested</h2>
+          <p>The suite includes checks for signing in, adding an employee, finding an admin user, and requesting leave.</p>
+        </section>
+        <section aria-labelledby="design">
+          <h2 id="design">How I organized it</h2>
+          <p>Page Objects hold locators and browser actions. TestNG tests use those actions to describe each workflow and assert the expected result. Shared WebDriver setup keeps browser configuration in one place.</p>
+        </section>
+        <section aria-labelledby="failures">
+          <h2 id="failures">What a failure leaves behind</h2>
+          <p>A TestNG listener captures a screenshot when a check fails. Logs provide the run context, and ExtentReports summarizes test results for review.</p>
+        </section>
+      </div>
+      <aside aria-label="Framework details">
+        <FrameworkFlow />
+        <ul class="tags case-tags" aria-label="Technologies">
+          <li>Java</li><li>Selenium</li><li>TestNG</li><li>Maven</li>
+        </ul>
+        <a class="button primary" href={orangeHrmSource}>View source on GitHub <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </main>
+</Layout>
