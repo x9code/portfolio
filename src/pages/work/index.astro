@@ -1,13 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectList from '../../components/ProjectList.astro';
+import SideProjects from '../../components/SideProjects.astro';
 ---
-<Layout active="work" title="Selected Work | Deepak Rana" description="Browser automation projects, C# testing exercises, and a team capstone by Deepak Kumar Rana.">
+<Layout active="work" title="Selected Work | Deepak Rana" description="QA automation work, the Folio résumé editor, and DrivePlayer by Deepak Kumar Rana.">
   <main id="main" class="wrap interior">
     <header class="page-intro">
       <h1>Selected work</h1>
-      <p>Explore the test framework, practice exercises, and software projects behind my QA automation work.</p>
+      <p>Explore my test automation work and the apps I build for everyday problems.</p>
     </header>
     <ProjectList />
+    <SideProjects />
   </main>
 </Layout>

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Contact from '../components/Contact.astro';
 import FrameworkFlow from '../components/FrameworkFlow.astro';
 import ProjectList from '../components/ProjectList.astro';
+import SideProjects from '../components/SideProjects.astro';
 import resume from '../data/resume.json';
 ---
 <Layout active="home" title={`${resume.name} | ${resume.title}`} description={resume.summary}>
@@ -29,13 +30,16 @@ import resume from '../data/resume.json';
       </div>
     </section>
 
-    <section class="wrap section-space" id="projects" aria-labelledby="work-title">
-      <header class="section-heading">
-        <h2 id="work-title">Selected work</h2>
-        <p>Browser automation, C# practice, and a team capstone.</p>
-      </header>
-      <ProjectList heading="h3" />
-    </section>
+    <div class="wrap section-space">
+      <section id="projects" aria-labelledby="work-title">
+        <header class="section-heading">
+          <h2 id="work-title">Selected work</h2>
+          <p>Browser automation, C# practice, and a team capstone.</p>
+        </header>
+        <ProjectList heading="h3" />
+      </section>
+      <SideProjects />
+    </div>
 
     <Contact />
   </main>
