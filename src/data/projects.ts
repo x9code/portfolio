@@ -1,34 +1,73 @@
-import resume from './resume.json';
-import { httpsUrl } from './resume-model';
+interface Preview {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
 
-export const orangeHrmSource = 'https://github.com/x9code/HybridAutomationFramework';
-const csharpSource = 'https://github.com/x9code/CShrapSeleniumPrograms';
-const orangeHrmPath = '/work/orangehrm/';
+interface Project {
+  slug: string;
+  name: string;
+  platform: string;
+  description: string;
+  features: string[];
+  preview?: Preview;
+  url: string;
+  action: string;
+  source?: string;
+}
 
-const projects = resume.projects.filter(({ title }) => title.trim()).map((project) => {
-  const tools = project.detail.split(' · ').map((tool) => tool.trim()).filter(Boolean);
-  const source = httpsUrl(project.url);
-
-  if (source === orangeHrmSource) {
-    return {
-      ...project,
-      type: 'Test automation framework',
-      description: 'Browser checks for HR workflows, organized with Page Objects and built to capture evidence when a test fails.',
-      href: orangeHrmPath,
-      action: 'Read case study',
-      tools,
-    };
-  }
-
-  if (source === csharpSource) {
-    return { ...project, type: 'Practice repository', href: source, action: 'Browse exercises', tools };
-  }
-
-  const type = tools[0] === 'Team capstone' ? 'Team capstone' : 'Project';
-  return { ...project, type, href: source, action: 'Browse repository', tools: type === 'Team capstone' ? tools.slice(1) : tools };
-});
-
-export const selectedProjects = [
-  ...projects.filter(({ href }) => href === orangeHrmPath),
-  ...projects.filter(({ href }) => href !== orangeHrmPath),
+export const projects: Project[] = [
+  {
+    slug: 'bliss',
+    name: 'Bliss',
+    platform: 'Android music player',
+    description: 'A native Android player for the DrivePlayer library. Browse by album art, follow the lyrics in time with the track, and save songs for offline listening.',
+    features: ['Synced lyrics', 'Offline playback', 'Artwork-based themes'],
+    preview: { src: '/projects/bliss.webp', alt: 'Bliss Now Playing screen with full-screen album art and playback controls', width: 420, height: 887 },
+    url: 'https://x9code.github.io/Bliss/',
+    action: 'Explore Bliss',
+    source: 'https://github.com/x9code/Bliss',
+  },
+  {
+    slug: 'telos',
+    name: 'Telos',
+    platform: 'Android philosophy app',
+    description: 'Start with a daily question, follow it into a classic text or course, then write down what you think in a private journal. It all works offline.',
+    features: ['Daily reflections', 'Classic texts', 'Private journal'],
+    preview: { src: '/projects/telos.webp', alt: 'The Telos Today screen with a philosophy reading and a prompt for reflection', width: 420, height: 933 },
+    url: 'https://x9code.github.io/Telos/',
+    action: 'Explore Telos',
+    source: 'https://github.com/x9code/Telos',
+  },
+  {
+    slug: 'marginalia',
+    name: 'Marginalia',
+    platform: 'Android reading app',
+    description: 'Browse bite-size cards on history, science, and geography offline. Search for a longer read when something catches your eye, and bookmark it for later.',
+    features: ['Offline cards', 'Search', 'Bookmarks'],
+    url: 'https://github.com/x9code/Marginalia/releases/latest',
+    action: 'View Android release',
+  },
+  {
+    slug: 'driveplayer',
+    name: 'DrivePlayer',
+    platform: 'Web music player',
+    description: 'Play music from a Google Drive library in the browser. Save playlists, sing along with synced lyrics, and see which tracks you come back to most.',
+    features: ['Google Drive', 'Listening stats', 'Playlists'],
+    preview: { src: '/projects/driveplayer.webp', alt: 'DrivePlayer’s browser player showing album artwork and synchronized lyrics', width: 1100, height: 687 },
+    url: 'https://www.driveplayer.online/',
+    action: 'Open DrivePlayer',
+    source: 'https://github.com/x9code/DrivePlayer',
+  },
+  {
+    slug: 'folio',
+    name: 'Folio',
+    platform: 'Web résumé editor',
+    description: 'Write alongside a live A4 preview, try a different layout, and export to PDF when it looks right. You can start in the browser without an account.',
+    features: ['Live A4 preview', 'Layout choices', 'PDF export'],
+    preview: { src: '/projects/folio.webp', alt: 'The Folio résumé editor with editing controls alongside an A4 page preview', width: 1100, height: 749 },
+    url: 'https://effective-resume-editor.vercel.app/',
+    action: 'Try Folio',
+  },
 ];

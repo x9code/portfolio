@@ -1,46 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Contact from '../components/Contact.astro';
-import FrameworkFlow from '../components/FrameworkFlow.astro';
-import ProjectList from '../components/ProjectList.astro';
-import SideProjects from '../components/SideProjects.astro';
-import resume from '../data/resume.json';
+import ProjectGallery from '../components/ProjectGallery.astro';
+import ProjectHero from '../components/ProjectHero.astro';
 ---
-<Layout active="home" title={`${resume.name} | ${resume.title}`} description={resume.summary}>
+<Layout active="home" title="Deepak Kumar Rana | Projects" description="Explore Bliss, Telos, Marginalia, DrivePlayer, and Folio by Deepak Kumar Rana.">
   <main id="main">
-    <section class="hero dark" aria-labelledby="intro-title">
-      <div class="wrap hero-inner">
-        <div>
-          <p class="eyebrow">{resume.title}</p>
-          <h1 id="intro-title">Deepak Kumar<br class="hero-break"> <span>Rana.</span></h1>
-          <p class="hero-summary">I build automated tests that make regressions easier to catch and failures easier to investigate.</p>
-          <div class="actions">
-            <a class="button primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
-            <a id="resume" class="button secondary" href="/resume.pdf">View résumé <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <FrameworkFlow />
+    <ProjectHero />
+    <section class="wrap section-space" id="projects" aria-labelledby="projects-title">
+      <header class="section-heading">
+        <h2 id="projects-title">Recent projects</h2>
+      </header>
+      <div id="side-projects">
+        <ProjectGallery />
       </div>
     </section>
-
-    <section class="toolkit" id="skills" aria-label="Testing toolkit">
-      <div class="wrap toolkit-inner">
-        <p class="eyebrow">Testing toolkit</p>
-        <ul aria-label="Core tools"><li>C# / .NET</li><li>NUnit</li><li>Selenium</li><li>Postman</li><li>SQL</li></ul>
-      </div>
-    </section>
-
-    <div class="wrap section-space">
-      <section id="projects" aria-labelledby="work-title">
-        <header class="section-heading">
-          <h2 id="work-title">Selected work</h2>
-          <p>Browser automation, C# practice, and a team capstone.</p>
-        </header>
-        <ProjectList heading="h3" />
-      </section>
-      <SideProjects />
-    </div>
-
     <Contact />
   </main>
 </Layout>

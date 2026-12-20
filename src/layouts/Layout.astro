@@ -6,14 +6,13 @@ interface Props {
   active: 'home' | 'work' | 'about' | 'editor';
   title: string;
   description: string;
-  project?: boolean;
 }
 
-const { active, title, description, project = false } = Astro.props;
+const { active, title, description } = Astro.props;
 const pixel = active !== 'editor';
 const favicon = pixel ? '/favicon-pixel.svg' : '/favicon.svg';
 const tabs = [
-  { id: 'work', label: 'Work', href: '/work/' },
+  { id: 'work', label: 'Projects', href: '/work/' },
   { id: 'about', label: 'About', href: '/about/' },
 ];
 ---
@@ -41,7 +40,7 @@ const tabs = [
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         {tabs.map(({ id, label, href }) => (
-          <a href={href} aria-current={active === id ? (project ? 'location' : 'page') : undefined}>{label}</a>
+          <a href={href} aria-current={active === id ? 'page' : undefined}>{label}</a>
         ))}
         <a class="nav-resume" href="/resume.pdf">Résumé <span aria-hidden="true">↗</span></a>
       </nav>

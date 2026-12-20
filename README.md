@@ -1,6 +1,6 @@
-# Deepak Kumar Rana | QA Automation Portfolio
+# Deepak Kumar Rana | Portfolio
 
-A static Astro portfolio featuring QA automation projects, an OrangeHRM case study, and a downloadable résumé. React runs in the optional résumé editor.
+A static Astro portfolio for Bliss, Telos, Marginalia, DrivePlayer, and Folio. React runs in the optional résumé editor.
 
 ## Run locally
 
@@ -18,10 +18,10 @@ The production build is written to `dist/`. On Vercel, use the Astro preset.
 
 | Location | What to edit |
 | --- | --- |
-| `src/pages/index.astro` | Homepage introduction and core toolkit |
-| `src/pages/work/orangehrm.astro` | OrangeHRM case study |
+| `src/pages/index.astro` | Homepage |
 | `src/data/resume.json` | Contact links, projects, education, and résumé editor defaults |
-| `src/data/projects.ts` | Featured project and project links |
+| `src/data/projects.ts` | Project descriptions, previews, and links |
+| `src/styles/projects.css` | Homepage hero, gallery layout, and motion |
 | `src/styles/site.css` | Public layout and visual styles |
 | `public/resume.pdf` | PDF linked from the public site |
 

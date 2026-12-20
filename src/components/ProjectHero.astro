@@ -1,0 +1,24 @@
+---
+import { projects } from '../data/projects';
+import '../styles/projects.css';
+---
+<section class="hero project-hero dark" aria-labelledby="intro-title">
+  <div class="wrap project-hero-inner">
+    <div class="project-hero-copy">
+      <p class="eyebrow">Deepak Kumar Rana</p>
+      <h1 id="intro-title">Apps for music, <span>books, and ideas.</span></h1>
+      <p class="hero-summary">I build things for the music I come back to, the ideas I want to keep, and the work I want to share.</p>
+      <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="project-stage" aria-hidden="true">
+      <div class="stage-orbit"></div>
+      <div class="stage-phone stage-telos"><img src="/projects/telos.webp" alt="" width="420" height="933" fetchpriority="high"></div>
+      <div class="stage-phone stage-bliss"><img src="/projects/bliss.webp" alt="" width="420" height="887" fetchpriority="high"></div>
+    </div>
+  </div>
+</section>
+<nav class="project-index" aria-label="Jump to a project">
+  <ul class="wrap">
+    {projects.map(({ slug, name }) => <li><a href={`#${slug}`}>{name} <span aria-hidden="true">↘</span></a></li>)}
+  </ul>
+</nav>
