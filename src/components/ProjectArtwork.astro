@@ -1,0 +1,33 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  priority?: boolean;
+}
+
+const { project, priority = false } = Astro.props;
+---
+<figure class:list={['project-art', `art-${project.slug}`]}>
+  {project.preview ? (
+    <div class:list={['preview-frame', { 'preview-phone': project.platform.startsWith('Android') }]}>
+      <img
+        src={project.preview.src}
+        alt={project.preview.alt}
+        width={project.preview.width}
+        height={project.preview.height}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding="async"
+      >
+    </div>
+  ) : (
+    <div class="reading-art" aria-hidden="true">
+      <span class="reading-page"><span></span><span></span><span></span></span>
+      <span class="reading-page"><span></span><span></span><span></span></span>
+    </div>
+  )}
+  {project.slug === 'bliss' && (
+    <img class="preview-companion" src="/projects/bliss-library.webp" alt="" width="420" height="887" loading={priority ? 'eager' : 'lazy'} decoding="async">
+  )}
+</figure>

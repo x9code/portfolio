@@ -1,0 +1,70 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.portfolio-site {
+  color-scheme: dark;
+  --bg: #101116;
+  --ink: #f2f1f7;
+  --muted: #b4b3c2;
+  --line: #353541;
+  --paper: #171820;
+  --accent: #b9adff;
+  --accent-dark: #c9c0ff;
+  --night: #14151c;
+  --night-text: #f2f1f7;
+  --night-muted: #b4b3c2;
+  --night-line: #3b3b48;
+  --lime: #c9c0ff;
+  --interface: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--interface);
+}
+
+.portfolio-site :is(h1, h2, h3) { font-weight: 610; }
+.portfolio-site .site-header { background: var(--bg); border-color: #2d2d37; }
+.portfolio-site .brand { gap: .55rem; font-size: 1rem; }
+.portfolio-site .brand-mark { width: 2rem; height: 2rem; }
+.portfolio-site .nav-wrap { min-height: 4.35rem; }
+.portfolio-site .site-nav .nav-resume { border-radius: 10rem; padding-inline: .95rem; }
+
+.portfolio-site .button {
+  min-height: 2.85rem;
+  border-radius: 10rem;
+  padding-inline: 1.2rem;
+  font-family: var(--interface);
+}
+
+.portfolio-site .primary { background: var(--accent-dark); color: #201735; }
+.portfolio-site .primary:hover { background: #e0daff; }
+.portfolio-site .secondary { border-color: var(--night-line); background: #1e202a; color: var(--ink); }
+.portfolio-site .secondary:hover { border-color: var(--accent); background: #282837; }
+.portfolio-site .eyebrow {
+  color: #bcb4df;
+  font-family: var(--interface);
+  font-size: .72rem;
+  letter-spacing: .12em;
+}
+
+.portfolio-site .section-heading h2 { font-size: clamp(2.2rem, 4vw, 3.55rem); }
+.portfolio-site .education { border-radius: 1.15rem; background: var(--paper); }
+.portfolio-site .contact {
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 90% 130%, #292344 0, transparent 65%), var(--night);
+}
+.portfolio-site .site-footer { background: var(--bg); }
+
+@media (max-width: 35rem) {
+  .portfolio-site .site-nav .nav-resume { padding-inline: .7rem; }
+}

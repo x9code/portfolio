@@ -1,5 +1,6 @@
 ---
 import { projects } from '../data/projects';
+import ProjectArtwork from './ProjectArtwork.astro';
 import '../styles/projects.css';
 
 interface Props {
@@ -11,19 +12,7 @@ const { heading: Heading = 'h3' } = Astro.props;
 <div class="gallery">
   {projects.map((project) => (
     <article id={project.slug} class:list={['gallery-card', `gallery-${project.slug}`]} aria-labelledby={`${project.slug}-title`}>
-      <figure class="gallery-preview">
-        {project.preview ? (
-          <div class:list={['preview-frame', { 'preview-phone': project.platform.startsWith('Android') }]}>
-            <img src={project.preview.src} alt={project.preview.alt} width={project.preview.width} height={project.preview.height} loading="lazy" decoding="async">
-          </div>
-        ) : (
-          <div class="reading-art" aria-hidden="true">
-            <span class="reading-page"><span></span><span></span><span></span></span>
-            <span class="reading-page"><span></span><span></span><span></span></span>
-          </div>
-        )}
-        {project.slug === 'bliss' && <img class="preview-companion" src="/projects/bliss-library.webp" alt="" width="420" height="887" loading="lazy" decoding="async">}
-      </figure>
+      <ProjectArtwork project={project} />
       <div class="gallery-copy">
         <p class="eyebrow">{project.platform}</p>
         <Heading id={`${project.slug}-title`}>{project.name}</Heading>

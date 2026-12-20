@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import '../styles/pixel.css';
+import '../styles/portfolio.css';
 
 interface Props {
   active: 'home' | 'work' | 'about' | 'editor';
@@ -9,8 +9,8 @@ interface Props {
 }
 
 const { active, title, description } = Astro.props;
-const pixel = active !== 'editor';
-const favicon = pixel ? '/favicon-pixel.svg' : '/favicon.svg';
+const publicSite = active !== 'editor';
+const favicon = publicSite ? '/favicon-portfolio.svg' : '/favicon.svg';
 const tabs = [
   { id: 'work', label: 'Projects', href: '/work/' },
   { id: 'about', label: 'About', href: '/about/' },
@@ -21,7 +21,7 @@ const tabs = [
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content={pixel ? '#152720' : '#121a17'}>
+  <meta name="theme-color" content={publicSite ? '#101116' : '#121a17'}>
   <meta name="description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:title" content={title}>
@@ -30,7 +30,7 @@ const tabs = [
   <title>{title}</title>
   <link rel="icon" href={favicon} type="image/svg+xml">
 </head>
-<body id="top" class:list={['page-' + active, { 'pixel-site': pixel }]}>
+<body id="top" class:list={['page-' + active, { 'portfolio-site': publicSite }]}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header dark">
     <div class="wrap nav-wrap">
